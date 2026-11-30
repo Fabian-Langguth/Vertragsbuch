@@ -18,6 +18,7 @@ namespace Vertragsbuch.App
         public MainWindow()
         {
             InitializeComponent();
+            VertraegeLaden();
             AnzahlAktualisieren();
             GesamtkostenAktualisieren();
         }
@@ -166,6 +167,7 @@ namespace Vertragsbuch.App
                 .Sum(vertrag => vertrag.MonatlicheKosten); // Monatskosten addieren
             return gesamtkosten;
         }
+
         private void VertraegeSpeichern() // Speichert alle Verträge aus der Listbox als Json
         {
             try
@@ -183,6 +185,20 @@ namespace Vertragsbuch.App
                 MessageBox.Show($"Die Verträge konnten nicht gespeichert werden: {ex.Message}", // Fehlertext von Windows
                 "Fehler beim Speichern",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+        }
+        private void VertraegeLaden() // Liest die gespeicherten Verträge beim start aus der Datei
+        {
+            if (File.Exists(Dateiname)) // true, wenn die Datei schon existiert
+            {
+                string json = File.ReadAllText(Dateiname); // ganzer Dateiinhalt als Text
+                List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
+
+                foreach (Vertrag vertrag in geladeneVertraege)
+                {
+                    VertragsListBox.Items.Add(vertrag);
+                }
             }
         }
     }
