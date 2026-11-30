@@ -16,7 +16,8 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - Hinweise bei falscher Eingabe: leerer Name, keine Zahl, negative Werte, Punkt statt Komma, fehlendes Datum
 - Automatisches Speichern aller Verträge als JSON-Datei nach jeder Änderung
 - Verständliche Fehlermeldung, falls das Speichern fehlschlägt
-- 
+- Automatisches Laden der gespeicherten Verträge beim Programmstart
+- Verständliche Fehlermeldung, falls die gespeicherte Datei beschädigt ist (App startet trotzdem)
 ## Technologien
 
 - C#
@@ -38,8 +39,9 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - [x] Kündigungsfrist anzeigen („kündigen bis“)
 - [x] Gesamtkosten pro Monat anzeigen (LINQ)
 - [x] Verträge als JSON-Datei speichern (mit Fehlerbehandlung)
-- [ ] Verträge beim Start laden (mit Fehlerbehandlung)
+- [x] Verträge beim Start laden (mit Fehlerbehandlung)
 - [ ] Umbau auf MVVM-Architektur
 - [ ] Eingabevalidierung direkt am Eingabefeld
 - [ ] Unit-Tests mit xUnit
 - [ ] Einheitliches Design und Screenshots
+- [ ] Kategorie pro Vertrag (z. B. Mobilfunk, Streaming)
