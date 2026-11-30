@@ -4,6 +4,7 @@ using System.Windows;
 using Vertragsbuch.App.Models;
 using System.Text.Json;
 using System.IO;
+using System.Linq.Expressions;
 
 
 namespace Vertragsbuch.App
@@ -190,15 +191,25 @@ namespace Vertragsbuch.App
         }
         private void VertraegeLaden() // Liest die gespeicherten Verträge beim start aus der Datei
         {
-            if (File.Exists(Dateiname)) // true, wenn die Datei schon existiert
+            try
             {
-                string json = File.ReadAllText(Dateiname); // ganzer Dateiinhalt als Text
-                List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
 
-                foreach (Vertrag vertrag in geladeneVertraege)
+                if (File.Exists(Dateiname)) // true, wenn die Datei schon existiert
                 {
-                    VertragsListBox.Items.Add(vertrag);
+                    string json = File.ReadAllText(Dateiname); // ganzer Dateiinhalt als Text
+                    List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
+
+                    foreach (Vertrag vertrag in geladeneVertraege)
+                    {
+                        VertragsListBox.Items.Add(vertrag);
+                    }
                 }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"Verträge konnten nicht geladen werden: {ex.Message}",
+                "Fehler beim Laden",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
