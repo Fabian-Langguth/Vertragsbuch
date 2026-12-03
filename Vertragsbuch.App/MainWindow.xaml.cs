@@ -5,6 +5,7 @@ using Vertragsbuch.App.Models;
 using System.Text.Json;
 using System.IO;
 using System.Linq.Expressions;
+using System.Windows.Controls;
 
 
 namespace Vertragsbuch.App
@@ -19,6 +20,7 @@ namespace Vertragsbuch.App
         public MainWindow()
         {
             InitializeComponent();
+            KategorienFuellen();
             VertraegeLaden();
             AnzahlAktualisieren();
             GesamtkostenAktualisieren();
@@ -211,6 +213,15 @@ namespace Vertragsbuch.App
                 "Fehler beim Laden",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+        private void KategorienFuellen() // Schreibt alle Kategorien in die Auswahlliste und wählt sonstiges vor
+        {
+            foreach(Kategorie kategorie in Enum.GetValues<Kategorie>()) // alle Werte aus Kategorie.cs der Reihe nach
+            {
+                KategorieComboBox.Items.Add(kategorie);
+            }
+
+            KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
         }
     }
 }
