@@ -83,7 +83,8 @@ namespace Vertragsbuch.App
                     MonatlicheKosten = vertragsKosten,
                     Vertragsbeginn = vertragsbeginn.Value,
                     MindestlaufzeitMonate = mindestlaufzeitMonate,
-                    KuendigungsfristMonate = kuendigungsfristMonate
+                    KuendigungsfristMonate = kuendigungsfristMonate,
+                    Kategorie= (Kategorie)KategorieComboBox.SelectedItem 
                 };
 
                 VertragsListBox.Items.Add(vertrag);
@@ -93,6 +94,7 @@ namespace Vertragsbuch.App
                 VertragsbeginnDatePicker.SelectedDate = null;
                 MindestlaufzeitTextBox.Clear();
                 KuendigungsfristTextBox.Clear();
+                KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
                 AnzahlAktualisieren();
                 GesamtkostenAktualisieren();
                 VertraegeSpeichern();
