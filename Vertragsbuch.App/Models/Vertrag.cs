@@ -13,6 +13,7 @@ namespace Vertragsbuch.App.Models
         public DateTime Vertragsbeginn { get; set; }
         public int MindestlaufzeitMonate { get; set; }
         public int KuendigungsfristMonate { get; set; }
+        public Kategorie Kategorie { get; set; } // Typ Enum Kategorie ohne Zuweisung automatisch Position 0
 
         [JsonIgnore]
         public DateTime Vertragsende
