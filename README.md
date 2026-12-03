@@ -8,7 +8,7 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 
 ## Aktuelle Funktionen
 
-- Verträge mit Name, Anbieter, monatlichen Kosten, Vertragsbeginn (Auswahl per Kalender), Mindestlaufzeit und Kündigungsfrist zu einer Liste hinzufügen
+- Verträge mit Name, Anbieter, Kategorie (Auswahlliste, z. B. Mobilfunk, Streaming, Strom), monatlichen Kosten, Vertragsbeginn (Auswahl per Kalender), Mindestlaufzeit und Kündigungsfrist zu einer Liste hinzufügen
 - Verträge aus der Liste entfernen (mit Sicherheitsabfrage)
 - Liste zeigt alle Angaben, Kosten als Euro-Betrag (z. B. 29,99 €) und das berechnete Datum „Kündigen bis“
 - Anzeige der Anzahl der Verträge (mit Einzahl und Mehrzahl) und der Gesamtkosten pro Monat
@@ -40,8 +40,9 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - [x] Gesamtkosten pro Monat anzeigen (LINQ)
 - [x] Verträge als JSON-Datei speichern (mit Fehlerbehandlung)
 - [x] Verträge beim Start laden (mit Fehlerbehandlung)
+- [x] Kategorie pro Vertrag (feste Auswahl als enum, in JSON als Wort gespeichert)
 - [ ] Umbau auf MVVM-Architektur
 - [ ] Eingabevalidierung direkt am Eingabefeld
 - [ ] Unit-Tests mit xUnit
 - [ ] Einheitliches Design und Screenshots
-- [ ] Kategorie pro Vertrag (z. B. Mobilfunk, Streaming)
+-
