@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Windows;
 using Vertragsbuch.App.Models;
+using Vertragsbuch.App.ViewModels;
 using System.Text.Json;
 using System.IO;
 using System.Linq.Expressions;
@@ -20,6 +21,7 @@ namespace Vertragsbuch.App
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainViewModel();
             KategorienFuellen();
             VertraegeLaden();
             AnzahlAktualisieren();
