@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.IO;
 using System.Linq.Expressions;
 using System.Windows.Controls;
+using System.Collections.ObjectModel;
 
 
 namespace Vertragsbuch.App
@@ -17,11 +18,12 @@ namespace Vertragsbuch.App
     public partial class MainWindow : Window
     {
         private const string Dateiname = "vertraege.json";
+        private MainViewModel _viewModel = new();
 
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainViewModel();
+            DataContext = _viewModel;
             KategorienFuellen();
             VertraegeLaden();
             AnzahlAktualisieren();
