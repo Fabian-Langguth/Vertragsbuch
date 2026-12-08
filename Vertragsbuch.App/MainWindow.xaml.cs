@@ -18,7 +18,7 @@ namespace Vertragsbuch.App
     public partial class MainWindow : Window
     {
         private const string Dateiname = "vertraege.json";
-        private  readonly MainViewModel _viewModel = new();
+        private  readonly MainViewModel _viewModel = new(); // ViewModel des Fensters dasselbe Objekt wie im DataContext
 
         public MainWindow()
         {
@@ -109,7 +109,7 @@ namespace Vertragsbuch.App
 
         private bool IstVertragVorhanden(string vertragsName)
         {
-            foreach (Vertrag eintrag in VertragsListBox.Items) // Durchläuft die Listbox,sucht nach vorhanden Verträgen
+            foreach (Vertrag eintrag in _viewModel.Vertraege) // Alle Verträge im Viewmodel durchgehen , gleichen Namen Suchen
             {
                 if (string.Equals(eintrag.Name, vertragsName, StringComparison.OrdinalIgnoreCase)) // ignoriert groß und kleinschreibung
                 {
@@ -131,7 +131,7 @@ namespace Vertragsbuch.App
                     MessageBoxImage.Question);
                 if (antwort == MessageBoxResult.Yes)
                 {
-                    VertragsListBox.Items.Remove(ausgewaehlterVertrag); // löscht den ausgewählten Vertrag aus der Box
+                    _viewModel.Vertraege.Remove(ausgewaehlterVertrag);// Vertrag aus der Sammlung im ViewModel entfernen
                     AnzahlAktualisieren();
                     GesamtkostenAktualisieren();
                     VertraegeSpeichern();
@@ -145,7 +145,7 @@ namespace Vertragsbuch.App
 
         private void AnzahlAktualisieren()
         {
-            int anzahlVertraege = VertragsListBox.Items.Count;
+            int anzahlVertraege = _viewModel.Vertraege.Count;
             string text = AnzahlTextErstellen(anzahlVertraege);
             AnzahlTextBlock.Text = text;
         }
@@ -171,18 +171,16 @@ namespace Vertragsbuch.App
 
         private decimal GesamtkostenBerechnen() // Berechnet die Summe der monatlichen Kosten aller Verträge
         {
-            decimal gesamtkosten = VertragsListBox.Items // alle Einträge der ListBox
-                .Cast<Vertrag>() // jeden Eintrag als Vertrag behandeln
+            decimal gesamtkosten = _viewModel.Vertraege // alle Einträge in ViewModel
                 .Sum(vertrag => vertrag.MonatlicheKosten); // Monatskosten addieren
             return gesamtkosten;
         }
 
-        private void VertraegeSpeichern() // Speichert alle Verträge aus der Listbox als Json
+        private void VertraegeSpeichern() // Speichert alle Verträge aus dem  ViewModel als Json
         {
             try
             {
-                List<Vertrag> vertraege = VertragsListBox.Items // alle Einträge der Listbox
-                    .Cast<Vertrag>() // alles als Vertrag behandeln
+                List<Vertrag> vertraege = _viewModel.Vertraege// alle Einträge in ViewModel
                     .ToList(); // alles in eine Liste packen 
 
                 var optionen = new JsonSerializerOptions { WriteIndented = true }; // Zeilenumbrüche in Json

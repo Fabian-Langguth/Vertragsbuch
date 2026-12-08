@@ -23,8 +23,8 @@
             <TextBlock x:Name="AnzahlTextBlock" FontSize="20" Text="Platzhalter" />
         </StackPanel>
 
-        <!-- Zeile 1: Liste der Verträge -->
-        <ListBox x:Name="VertragsListBox" Grid.Row="1" Margin="10" FontSize="16">
+        <!-- Zeile 1: Liste der Verträge (Daten kommen aus MainViewModel.Vertraege) -->
+        <ListBox x:Name="VertragsListBox" Grid.Row="1" Margin="10" FontSize="16" ItemsSource="{Binding Vertraege}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Margin="0,4">
@@ -41,7 +41,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Zeile 2: Eingabebereich -->
+        <!-- Zeile 2: Eingabebereich -->s
         <Grid Grid.Row="2" Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
