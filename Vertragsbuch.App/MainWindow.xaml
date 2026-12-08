@@ -41,7 +41,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Zeile 2: Eingabebereich -->s
+        <!-- Zeile 2: Eingabebereich -->
         <Grid Grid.Row="2" Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
