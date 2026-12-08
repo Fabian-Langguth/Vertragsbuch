@@ -18,7 +18,7 @@ namespace Vertragsbuch.App
     public partial class MainWindow : Window
     {
         private const string Dateiname = "vertraege.json";
-        private MainViewModel _viewModel = new();
+        private  readonly MainViewModel _viewModel = new();
 
         public MainWindow()
         {
@@ -91,7 +91,7 @@ namespace Vertragsbuch.App
                     Kategorie= (Kategorie)KategorieComboBox.SelectedItem 
                 };
 
-                VertragsListBox.Items.Add(vertrag);
+                _viewModel.Vertraege.Add(vertrag);
                 VertragsNameTextBox.Clear();
                 AnbieterTextBox.Clear();
                 KostenTextBox.Clear();
@@ -208,8 +208,8 @@ namespace Vertragsbuch.App
                     List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
 
                     foreach (Vertrag vertrag in geladeneVertraege)
-                    {
-                        VertragsListBox.Items.Add(vertrag);
+                    {                  
+                        _viewModel.Vertraege.Add(vertrag);
                     }
                 }
             }
