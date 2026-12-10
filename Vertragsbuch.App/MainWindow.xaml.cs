@@ -26,8 +26,7 @@ namespace Vertragsbuch.App
             DataContext = _viewModel;
             KategorienFuellen();
             VertraegeLaden();
-            AnzahlAktualisieren();
-            GesamtkostenAktualisieren();
+            _viewModel.UebersichtAktualisieren();
         }
 
         private void HinzufuegenButton_Click(object sender, RoutedEventArgs e)
@@ -46,7 +45,7 @@ namespace Vertragsbuch.App
             {
                 MessageBox.Show("Bitte eine Zahl eingeben.");
             }
-            else if (KostenTextBox.Text.Contains("."))
+            else if (KostenTextBox.Text.Contains('.'))
             {
                 MessageBox.Show("Bitte ein Komma statt eines Punktes verwenden.");
             }
@@ -99,8 +98,7 @@ namespace Vertragsbuch.App
                 MindestlaufzeitTextBox.Clear();
                 KuendigungsfristTextBox.Clear();
                 KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
-                AnzahlAktualisieren();
-                GesamtkostenAktualisieren();
+                _viewModel.UebersichtAktualisieren();
                 VertraegeSpeichern();
 
             }
@@ -132,8 +130,7 @@ namespace Vertragsbuch.App
                 if (antwort == MessageBoxResult.Yes)
                 {
                     _viewModel.Vertraege.Remove(ausgewaehlterVertrag);// Vertrag aus der Sammlung im ViewModel entfernen
-                    AnzahlAktualisieren();
-                    GesamtkostenAktualisieren();
+                    _viewModel.UebersichtAktualisieren();
                     VertraegeSpeichern();
                 }
             }
@@ -141,39 +138,6 @@ namespace Vertragsbuch.App
             {
                 MessageBox.Show("Bitte wählen Sie zuerst einen Vertrag aus.");
             }
-        }
-
-        private void AnzahlAktualisieren()
-        {
-            int anzahlVertraege = _viewModel.Vertraege.Count;
-            string text = AnzahlTextErstellen(anzahlVertraege);
-            AnzahlTextBlock.Text = text;
-        }
-
-        private void GesamtkostenAktualisieren() // Zeigt aktuelle Gesamtkosten im Fenster an
-        {
-            decimal gesamtkosten = GesamtkostenBerechnen(); // Summe holen
-            string kostenText = gesamtkosten.ToString("C", CultureInfo.GetCultureInfo("de-DE")); // Währungsfromat Deutsch
-            GesamtkostenTextBlock.Text = $"{kostenText} pro Monat"; // Text ins Fenster schreiben
-        }
-
-        private string AnzahlTextErstellen(int anzahl)
-        {
-            if (anzahl == 1)
-            {
-                return $"{anzahl} Vertrag";
-            }
-            else
-            {
-                return $"{anzahl} Verträge";
-            }
-        }
-
-        private decimal GesamtkostenBerechnen() // Berechnet die Summe der monatlichen Kosten aller Verträge
-        {
-            decimal gesamtkosten = _viewModel.Vertraege // alle Einträge in ViewModel
-                .Sum(vertrag => vertrag.MonatlicheKosten); // Monatskosten addieren
-            return gesamtkosten;
         }
 
         private void VertraegeSpeichern() // Speichert alle Verträge aus dem  ViewModel als Json

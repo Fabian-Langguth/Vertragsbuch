@@ -19,8 +19,8 @@
         <!-- Zeile 0: Überschrift, Gesamtkosten und Anzahl -->
         <TextBlock FontSize="20" FontWeight="Heavy" Text="Meine Verträge" Grid.Row="0" Margin="10"/>
         <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Right" Margin="10">
-            <TextBlock x:Name="GesamtkostenTextBlock" FontSize="20" Text="Platzhalter Kosten" Margin="0,0,20,0"/>
-            <TextBlock x:Name="AnzahlTextBlock" FontSize="20" Text="Platzhalter" />
+            <TextBlock  FontSize="20" Text= "{Binding GesamtkostenText}" Margin="0,0,20,0"/>
+            <TextBlock  FontSize="20" Text= "{Binding AnzahlText}" />
         </StackPanel>
 
         <!-- Zeile 1: Liste der Verträge (Daten kommen aus MainViewModel.Vertraege) -->
@@ -81,10 +81,10 @@
             <!-- Zeile 5: Kündigungsfrist -->
             <Label Content="Kündigungsfrist (Monate):" Grid.Row ="5" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <TextBox x:Name="KuendigungsfristTextBox" Grid.Row ="5" Grid.Column="1" Margin="0,3"/>
-            
+
             <!--Zeile 6: Kategorie -->
             <Label Content="Kategorie:" Grid.Row="6" VerticalAlignment="Center" Margin="0,0,10,0"/>
-            <ComboBox x:Name="KategorieComboBox" Grid.Row="6" Grid.Column="1" Margin="0,3" Width="150" HorizontalAlignment="Left"/> 
+            <ComboBox x:Name="KategorieComboBox" Grid.Row="6" Grid.Column="1" Margin="0,3" Width="150" HorizontalAlignment="Left"/>
 
             <!-- Zeile 7: Buttons -->
             <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="1" Margin="0,10,0,0">
