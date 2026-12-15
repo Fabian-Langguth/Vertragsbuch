@@ -13,6 +13,7 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - Liste zeigt alle Angaben, Kosten als Euro-Betrag (z. B. 29,99 €) und das berechnete Datum „Kündigen bis“
 - Anzeige der Anzahl der Verträge (mit Einzahl und Mehrzahl) und der Gesamtkosten pro Monat
 - Prüfung auf doppelte Einträge (unabhängig von Groß- und Kleinschreibung)
+- Seitenleiste zeigt den in der Liste ausgewählten Vertrag (Grundlage für Notizen)
 - Hinweise bei falscher Eingabe: leerer Name, keine Zahl, negative Werte, Punkt statt Komma, fehlendes Datum
 - Automatisches Speichern aller Verträge als JSON-Datei nach jeder Änderung
 - Verständliche Fehlermeldung, falls das Speichern fehlschlägt
@@ -44,7 +45,9 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - [ ] Umbau auf MVVM-Architektur
 - [x] ViewModel mit Vertragsliste (ObservableCollection), Anzeige per Binding
 - [x] Gesamtkosten und Anzahl werden im ViewModel berechnet und per Binding angezeigt (INotifyPropertyChanged)
+- [x] Ausgewählter Vertrag im ViewModel (SelectedItem-Binding), Anzeige in einer Seitenleiste
+- [ ] Notiz pro Vertrag in der Seitenleiste
+- [ ] Verträge bearbeiten (mit Sicherheitsabfrage)
 - [ ] Eingabevalidierung direkt am Eingabefeld
 - [ ] Unit-Tests mit xUnit
 - [ ] Einheitliches Design und Screenshots
--
