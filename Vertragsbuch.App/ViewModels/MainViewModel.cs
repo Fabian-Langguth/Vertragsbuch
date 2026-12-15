@@ -14,6 +14,23 @@ namespace Vertragsbuch.App.ViewModels
         // meldet Hinzufügen/Entfernen von selbst automatisch an die Anzeige
         public ObservableCollection<Vertrag> Vertraege { get; set; } = new ObservableCollection<Vertrag>(); // kurz schreibweise rechts new(); weil links bekannt
         public event PropertyChangedEventHandler? PropertyChanged;
+        private Vertrag? _ausgewaehlterVertrag; // speichert den angeklickten Vertrag (null keiner ausgewählt)
+        public Vertrag? AusgewaehlterVertrag // ausgewählter Vertrag Listbox schreibt per SelectedItem Binding hinein
+        {
+            get
+            {
+                return _ausgewaehlterVertrag;
+            }
+            set
+            {
+                _ausgewaehlterVertrag = value;
+                OnPropertyChanged(nameof(AusgewaehlterVertrag)); // meldet den neuen Vertrag damit die Seitenleiste neu liest
+                
+            }
+        }
+
+
+
 
         public string GesamtkostenText // Text für die Anzeige oben Summe aller Monatskosten
         {
@@ -48,16 +65,16 @@ namespace Vertragsbuch.App.ViewModels
         }
         private void OnPropertyChanged(string eigenschaftsName) // meldet der Anzeige diese Eigenschaft hat einen neuen Wert
         {
-            PropertyChanged?.Invoke(this,new PropertyChangedEventArgs(eigenschaftsName)); 
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(eigenschaftsName));
         }
 
         public void UebersichtAktualisieren() // Gesamtkosten und Anzahl neu Anzeigen lassen 
         {
-             OnPropertyChanged(nameof(GesamtkostenText));
-             OnPropertyChanged(nameof(AnzahlText));
+            OnPropertyChanged(nameof(GesamtkostenText));
+            OnPropertyChanged(nameof(AnzahlText));
         }
     }
 }
 
-    
+
 
