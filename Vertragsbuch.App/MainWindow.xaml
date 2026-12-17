@@ -47,11 +47,14 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        
-        <!-- Zeile 1-2 Spalte 1 Seitenleiste mit Notiz zum ausgewählten Vertrag-->
-        <StackPanel Grid.Row ="1" Grid.Column ="1" Grid.RowSpan="2" Margin="10">
-            <TextBlock Text="{Binding AusgewaehlterVertrag.Name, StringFormat= 'Notiz zu: {0}'}" FontSize="16" FontWeight="Bold"/>
-        </StackPanel>
+
+        <!-- Zeile 1-2 Spalte 1 Seitenleiste mit Notiz zum ausgewählten Vertrag,Notizfeld: füllt den Rest der Seitenleiste-->
+        <DockPanel Grid.Row ="1" Grid.Column ="1" Grid.RowSpan="2" Margin="10">
+            <TextBlock Text="{Binding AusgewaehlterVertrag.Name, StringFormat= 'Notiz zu: {0}'}" FontSize="16" FontWeight="Bold" DockPanel.Dock="Top"/>
+            <!-- Button unten angeheftet, steht vor der TextBox, weil das letzte Element den Rest füllt -->
+            <Button x:Name="NotizSpeichernButton" Content="Notiz speichern" Margin="0,10,0,0" Padding="10,3" DockPanel.Dock="Bottom" Click="NotizSpeichernButton_Click"/>
+            <TextBox Text="{Binding AusgewaehlterVertrag.Notiz}" Margin="0,10,0,0" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+        </DockPanel>
 
         <!-- Zeile 2: Eingabebereich -->
         <Grid Grid.Row="2" Margin="10">

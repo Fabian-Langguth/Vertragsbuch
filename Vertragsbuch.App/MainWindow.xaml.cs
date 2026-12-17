@@ -18,7 +18,7 @@ namespace Vertragsbuch.App
     public partial class MainWindow : Window
     {
         private const string Dateiname = "vertraege.json";
-        private  readonly MainViewModel _viewModel = new(); // ViewModel des Fensters dasselbe Objekt wie im DataContext
+        private readonly MainViewModel _viewModel = new(); // ViewModel des Fensters dasselbe Objekt wie im DataContext
 
         public MainWindow()
         {
@@ -87,7 +87,7 @@ namespace Vertragsbuch.App
                     Vertragsbeginn = vertragsbeginn.Value,
                     MindestlaufzeitMonate = mindestlaufzeitMonate,
                     KuendigungsfristMonate = kuendigungsfristMonate,
-                    Kategorie= (Kategorie)KategorieComboBox.SelectedItem 
+                    Kategorie = (Kategorie)KategorieComboBox.SelectedItem
                 };
 
                 _viewModel.Vertraege.Add(vertrag);
@@ -170,12 +170,12 @@ namespace Vertragsbuch.App
                     List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
 
                     foreach (Vertrag vertrag in geladeneVertraege)
-                    {                  
+                    {
                         _viewModel.Vertraege.Add(vertrag);
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"Verträge konnten nicht geladen werden: {ex.Message}",
                 "Fehler beim Laden",
@@ -184,12 +184,25 @@ namespace Vertragsbuch.App
         }
         private void KategorienFuellen() // Schreibt alle Kategorien in die Auswahlliste und wählt sonstiges vor
         {
-            foreach(Kategorie kategorie in Enum.GetValues<Kategorie>()) // alle Werte aus Kategorie.cs der Reihe nach
+            foreach (Kategorie kategorie in Enum.GetValues<Kategorie>()) // alle Werte aus Kategorie.cs der Reihe nach
             {
                 KategorieComboBox.Items.Add(kategorie);
             }
 
             KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
+        }
+
+        private void NotizSpeichernButton_Click(object sender, RoutedEventArgs e) // speichert die Notiz des ausgewählten Vertrags
+        {
+            if (_viewModel.AusgewaehlterVertrag == null) // kein Vertrag ausgewählt 
+            {
+                MessageBox.Show("Bitte wählen Sie zuerst einen Vertrag aus.");
+            }
+            else
+            {
+                VertraegeSpeichern(); // Notiz steht durch das Binding schon im Vertrag
+            }
+
         }
     }
 }
