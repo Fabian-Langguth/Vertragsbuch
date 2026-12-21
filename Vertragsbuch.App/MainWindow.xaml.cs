@@ -32,7 +32,7 @@ namespace Vertragsbuch.App
         private void HinzufuegenButton_Click(object sender, RoutedEventArgs e)
         {
             Vertrag? vertrag = VertragAusEingabenErstellen(); // ruft aufstellen Methode auf
-            if(vertrag == null) 
+            if (vertrag == null)
             {
                 return;
             }
@@ -155,7 +155,7 @@ namespace Vertragsbuch.App
             BearbeitenButton.IsEnabled = !istAktiv;
             AenderungenSpeichernButton.IsEnabled = istAktiv;
             AbbrechenButton.IsEnabled = istAktiv;
-            
+
         }
         private Vertrag? VertragAusEingabenErstellen()
         {
@@ -200,7 +200,7 @@ namespace Vertragsbuch.App
             else if (kuendigungsfristMonate < 0)
             {
                 MessageBox.Show("Die Kündigungsfrist darf nicht negativ sein.");
-            }  
+            }
             else // alles gültig Vertrag bauen und zurückgeben
             {
                 var vertrag = new Vertrag()
@@ -216,7 +216,7 @@ namespace Vertragsbuch.App
 
                 return vertrag;
             }
-            
+
             return null;
         }
 
@@ -235,7 +235,7 @@ namespace Vertragsbuch.App
 
         private void BearbeitenButton_Click(object sender, RoutedEventArgs e) // füllt die Eigenschaftsfelder mit den Angaben des ausgewählten Vertrages
         {
-            if(_viewModel.AusgewaehlterVertrag == null) // wenn kein Vertrag ausgewählt
+            if (_viewModel.AusgewaehlterVertrag == null) // wenn kein Vertrag ausgewählt
             {
                 MessageBox.Show("Bitte wählen Sie zuerst einen Vertrag aus.");
             }
@@ -257,8 +257,43 @@ namespace Vertragsbuch.App
             FelderLeeren();
             BearbeitungsmodusSetzen(false);
         }
-    }
 
+        private void AenderungenSpeichernButton_Click(object sender, RoutedEventArgs e) // prüft die EIngaben und fragt ob der Vertrag geändert werden soll
+        {
+            Vertrag? neuerVertrag = VertragAusEingabenErstellen(); // liest prüft die Felder null bei Fehler
+
+            if (neuerVertrag == null) { return; }
+
+            Vertrag? alterVertrag = _viewModel.AusgewaehlterVertrag; // Der Vertrag der gerade bearbeitet wird
+
+            if (alterVertrag == null) { return; }
+
+            if (!string.Equals(neuerVertrag.Name, alterVertrag.Name, StringComparison.OrdinalIgnoreCase) && IstVertragVorhanden(neuerVertrag.Name))
+            {
+                MessageBox.Show("Der Vertrag ist schon vorhanden.");
+                return;
+
+            }
+            MessageBoxResult antwort =
+            MessageBox.Show($"Möchten Sie {neuerVertrag.Name} wirklich ändern?",
+                "Vertrag ändern?",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            if (antwort == MessageBoxResult.Yes)
+            {
+                neuerVertrag.Notiz = alterVertrag.Notiz;
+                int index = _viewModel.Vertraege.IndexOf(alterVertrag);
+                _viewModel.Vertraege[index] = neuerVertrag;
+                _viewModel.AusgewaehlterVertrag = neuerVertrag;
+                _viewModel.UebersichtAktualisieren();
+                VertraegeSpeichern();
+                FelderLeeren();
+                BearbeitungsmodusSetzen(false);
+
+            }
+        }
+
+    }
 }
 
 
