@@ -91,13 +91,7 @@ namespace Vertragsbuch.App
                 };
 
                 _viewModel.Vertraege.Add(vertrag);
-                VertragsNameTextBox.Clear();
-                AnbieterTextBox.Clear();
-                KostenTextBox.Clear();
-                VertragsbeginnDatePicker.SelectedDate = null;
-                MindestlaufzeitTextBox.Clear();
-                KuendigungsfristTextBox.Clear();
-                KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
+                FelderLeeren();
                 _viewModel.UebersichtAktualisieren();
                 VertraegeSpeichern();
 
@@ -191,6 +185,17 @@ namespace Vertragsbuch.App
 
             KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
         }
+        private void FelderLeeren()
+        {
+            VertragsNameTextBox.Clear();
+            AnbieterTextBox.Clear();
+            KostenTextBox.Clear();
+            VertragsbeginnDatePicker.SelectedDate = null;
+            MindestlaufzeitTextBox.Clear();
+            KuendigungsfristTextBox.Clear();
+            KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
+
+        }
 
         private void NotizSpeichernButton_Click(object sender, RoutedEventArgs e) // speichert die Notiz des ausgewählten Vertrags
         {
@@ -204,5 +209,30 @@ namespace Vertragsbuch.App
             }
 
         }
+
+        private void BearbeitenButton_Click(object sender, RoutedEventArgs e) // füllt die Eigenschaftsfelder mit den Angaben des ausgewählten Vertrages
+        {
+            if(_viewModel.AusgewaehlterVertrag == null) // wenn kein Vertrag ausgewählt
+            {
+                MessageBox.Show("Bitte wählen Sie zuerst einen Vertrag aus.");
+            }
+            else
+            {
+                VertragsNameTextBox.Text = _viewModel.AusgewaehlterVertrag.Name;
+                KostenTextBox.Text = _viewModel.AusgewaehlterVertrag.MonatlicheKosten.ToString(CultureInfo.GetCultureInfo("de-DE")); // Zahl Text mit Komma
+                MindestlaufzeitTextBox.Text = _viewModel.AusgewaehlterVertrag.MindestlaufzeitMonate.ToString(); // int zu string
+                KuendigungsfristTextBox.Text = _viewModel.AusgewaehlterVertrag.KuendigungsfristMonate.ToString();
+                AnbieterTextBox.Text = _viewModel.AusgewaehlterVertrag.Anbieter;
+                VertragsbeginnDatePicker.SelectedDate = _viewModel.AusgewaehlterVertrag.Vertragsbeginn; // DateTime direkt ins Datumsfeld
+                KategorieComboBox.SelectedItem = _viewModel.AusgewaehlterVertrag.Kategorie; // Enum Wert in der Auswahlliste makieren 
+
+            }
+        }
     }
+
 }
+
+
+
+
+
