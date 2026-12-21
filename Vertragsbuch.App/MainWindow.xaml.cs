@@ -31,72 +31,23 @@ namespace Vertragsbuch.App
 
         private void HinzufuegenButton_Click(object sender, RoutedEventArgs e)
         {
-            var vertragsName = VertragsNameTextBox.Text.Trim(); // Entfernt Leerzeichen
-            var istZahl = decimal.TryParse(KostenTextBox.Text, CultureInfo.GetCultureInfo("de-DE"), out decimal vertragsKosten);
-            var istMindestlaufzeitZahl = int.TryParse(MindestlaufzeitTextBox.Text, out int mindestlaufzeitMonate);
-            var istKuendigungsfristZahl = int.TryParse(KuendigungsfristTextBox.Text, out int kuendigungsfristMonate); // GEÄNDERT: Name mit "s"
-            DateTime? vertragsbeginn = VertragsbeginnDatePicker.SelectedDate;
-
-            if (string.IsNullOrWhiteSpace(vertragsName)) // Prüft ob Eingabe leer ist
+            Vertrag? vertrag = VertragAusEingabenErstellen(); // ruft aufstellen Methode auf
+            if(vertrag == null) 
             {
-                MessageBox.Show("Das Feld darf nicht leer sein.");
+                return;
             }
-            else if (!istZahl) // Prüft ob Kosten eine Zahl sind
-            {
-                MessageBox.Show("Bitte eine Zahl eingeben.");
-            }
-            else if (KostenTextBox.Text.Contains('.'))
-            {
-                MessageBox.Show("Bitte ein Komma statt eines Punktes verwenden.");
-            }
-            else if (vertragsKosten < 0) // Prüft ob Kosten negativ sind
-            {
-                MessageBox.Show("Die Zahl darf nicht negativ sein.");
-            }
-            else if (vertragsbeginn == null)
-            {
-                MessageBox.Show("Bitte ein Datum auswählen.");
-            }
-            else if (!istMindestlaufzeitZahl)
-            {
-                MessageBox.Show("Bitte bei der Mindestlaufzeit eine ganze Zahl eingeben.");
-            }
-            else if (mindestlaufzeitMonate < 0)
-            {
-                MessageBox.Show("Die Mindestlaufzeit darf nicht negativ sein.");
-            }
-            else if (!istKuendigungsfristZahl) // GEÄNDERT: prüft jetzt die Kündigungsfrist
-            {
-                MessageBox.Show("Bitte bei der Kündigungsfrist eine ganze Zahl eingeben.");
-            }
-            else if (kuendigungsfristMonate < 0)
-            {
-                MessageBox.Show("Die Kündigungsfrist darf nicht negativ sein.");
-            }
-            else if (IstVertragVorhanden(vertragsName)) // Prüft ob Vertrag schon existiert
+            if (IstVertragVorhanden(vertrag.Name)) // Prüft ob es den Vertrag schon gibt
             {
                 MessageBox.Show("Der Vertrag ist schon vorhanden.");
             }
-            else // Fügt Vertrag hinzu
+            else // Fügt neuen Vertrag hinzu
             {
-                var vertrag = new Vertrag()
-                {
-                    Name = vertragsName,
-                    Anbieter = AnbieterTextBox.Text.Trim(),
-                    MonatlicheKosten = vertragsKosten,
-                    Vertragsbeginn = vertragsbeginn.Value,
-                    MindestlaufzeitMonate = mindestlaufzeitMonate,
-                    KuendigungsfristMonate = kuendigungsfristMonate,
-                    Kategorie = (Kategorie)KategorieComboBox.SelectedItem
-                };
-
                 _viewModel.Vertraege.Add(vertrag);
                 FelderLeeren();
                 _viewModel.UebersichtAktualisieren();
                 VertraegeSpeichern();
-
+                VertragsNameTextBox.Focus();
             }
-            VertragsNameTextBox.Focus();
         }
 
         private bool IstVertragVorhanden(string vertragsName)
@@ -205,6 +156,68 @@ namespace Vertragsbuch.App
             AenderungenSpeichernButton.IsEnabled = istAktiv;
             AbbrechenButton.IsEnabled = istAktiv;
             
+        }
+        private Vertrag? VertragAusEingabenErstellen()
+        {
+            var vertragsName = VertragsNameTextBox.Text.Trim(); // Entfernt Leerzeichen
+            var istZahl = decimal.TryParse(KostenTextBox.Text, CultureInfo.GetCultureInfo("de-DE"), out decimal vertragsKosten);
+            var istMindestlaufzeitZahl = int.TryParse(MindestlaufzeitTextBox.Text, out int mindestlaufzeitMonate);
+            var istKuendigungsfristZahl = int.TryParse(KuendigungsfristTextBox.Text, out int kuendigungsfristMonate); // GEÄNDERT: Name mit "s"
+            DateTime? vertragsbeginn = VertragsbeginnDatePicker.SelectedDate;
+
+            if (string.IsNullOrWhiteSpace(vertragsName)) // Prüft ob Eingabe leer ist
+            {
+                MessageBox.Show("Bitte einen Namen eingeben.");
+            }
+            else if (!istZahl) // Prüft ob Kosten eine Zahl sind
+            {
+                MessageBox.Show("Bitte bei Kosten pro Monat eine Zahl eingeben.");
+            }
+            else if (KostenTextBox.Text.Contains('.'))
+            {
+                MessageBox.Show("Bitte bei Kosten pro Monat ein Komma statt eines Punktes verwenden.");
+            }
+            else if (vertragsKosten < 0) // Prüft ob Kosten negativ sind
+            {
+                MessageBox.Show("Die Kosten pro Monat dürfen nicht negativ sein.");
+            }
+            else if (vertragsbeginn == null)
+            {
+                MessageBox.Show("Bitte einen Vertragsbeginn auswählen.");
+            }
+            else if (!istMindestlaufzeitZahl)
+            {
+                MessageBox.Show("Bitte bei der Mindestlaufzeit eine ganze Zahl eingeben.");
+            }
+            else if (mindestlaufzeitMonate < 0)
+            {
+                MessageBox.Show("Die Mindestlaufzeit darf nicht negativ sein.");
+            }
+            else if (!istKuendigungsfristZahl) // GEÄNDERT: prüft jetzt die Kündigungsfrist
+            {
+                MessageBox.Show("Bitte bei der Kündigungsfrist eine ganze Zahl eingeben.");
+            }
+            else if (kuendigungsfristMonate < 0)
+            {
+                MessageBox.Show("Die Kündigungsfrist darf nicht negativ sein.");
+            }  
+            else // alles gültig Vertrag bauen und zurückgeben
+            {
+                var vertrag = new Vertrag()
+                {
+                    Name = vertragsName,
+                    Anbieter = AnbieterTextBox.Text.Trim(),
+                    MonatlicheKosten = vertragsKosten,
+                    Vertragsbeginn = vertragsbeginn.Value,
+                    MindestlaufzeitMonate = mindestlaufzeitMonate,
+                    KuendigungsfristMonate = kuendigungsfristMonate,
+                    Kategorie = (Kategorie)KategorieComboBox.SelectedItem
+                };
+
+                return vertrag;
+            }
+            
+            return null;
         }
 
         private void NotizSpeichernButton_Click(object sender, RoutedEventArgs e) // speichert die Notiz des ausgewählten Vertrags
