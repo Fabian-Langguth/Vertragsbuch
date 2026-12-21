@@ -196,6 +196,16 @@ namespace Vertragsbuch.App
             KategorieComboBox.SelectedItem = Kategorie.Sonstiges;
 
         }
+        private void BearbeitungsmodusSetzen(bool istAktiv)
+        {
+            VertragsListBox.IsEnabled = !istAktiv;
+            HinzufuegenButton.IsEnabled = !istAktiv;
+            EntfernenButton.IsEnabled = !istAktiv;
+            BearbeitenButton.IsEnabled = !istAktiv;
+            AenderungenSpeichernButton.IsEnabled = istAktiv;
+            AbbrechenButton.IsEnabled = istAktiv;
+            
+        }
 
         private void NotizSpeichernButton_Click(object sender, RoutedEventArgs e) // speichert die Notiz des ausgewählten Vertrags
         {
@@ -225,8 +235,14 @@ namespace Vertragsbuch.App
                 AnbieterTextBox.Text = _viewModel.AusgewaehlterVertrag.Anbieter;
                 VertragsbeginnDatePicker.SelectedDate = _viewModel.AusgewaehlterVertrag.Vertragsbeginn; // DateTime direkt ins Datumsfeld
                 KategorieComboBox.SelectedItem = _viewModel.AusgewaehlterVertrag.Kategorie; // Enum Wert in der Auswahlliste makieren 
-
+                BearbeitungsmodusSetzen(true);
             }
+        }
+
+        private void AbbrechenButton_Click(object sender, RoutedEventArgs e)
+        {
+            FelderLeeren();
+            BearbeitungsmodusSetzen(false);
         }
     }
 
