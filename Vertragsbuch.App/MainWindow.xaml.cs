@@ -17,7 +17,7 @@ namespace Vertragsbuch.App
     /// </summary>
     public partial class MainWindow : Window
     {
-        private const string Dateiname = "vertraege.json";
+        
         private readonly MainViewModel _viewModel = new(); // ViewModel des Fensters dasselbe Objekt wie im DataContext
 
         public MainWindow()
@@ -25,7 +25,7 @@ namespace Vertragsbuch.App
             InitializeComponent();
             DataContext = _viewModel;
             KategorienFuellen();
-            VertraegeLaden();
+            _viewModel.VertraegeLaden();
             _viewModel.UebersichtAktualisieren();
         }
 
@@ -45,7 +45,7 @@ namespace Vertragsbuch.App
                 _viewModel.Vertraege.Add(vertrag);
                 FelderLeeren();
                 _viewModel.UebersichtAktualisieren();
-                VertraegeSpeichern();
+                _viewModel.VertraegeSpeichern();
                 VertragsNameTextBox.Focus();
             }
         }
@@ -76,7 +76,7 @@ namespace Vertragsbuch.App
                 {
                     _viewModel.Vertraege.Remove(ausgewaehlterVertrag);// Vertrag aus der Sammlung im ViewModel entfernen
                     _viewModel.UebersichtAktualisieren();
-                    VertraegeSpeichern();
+                    _viewModel.VertraegeSpeichern();
                 }
             }
             else
@@ -85,48 +85,6 @@ namespace Vertragsbuch.App
             }
         }
 
-        private void VertraegeSpeichern() // Speichert alle Verträge aus dem  ViewModel als Json
-        {
-            try
-            {
-                List<Vertrag> vertraege = _viewModel.Vertraege// alle Einträge in ViewModel
-                    .ToList(); // alles in eine Liste packen 
-
-                var optionen = new JsonSerializerOptions { WriteIndented = true }; // Zeilenumbrüche in Json
-                string json = JsonSerializer.Serialize(vertraege, optionen); // Liste in Json Text umwandeln 
-                File.WriteAllText(Dateiname, json);  // Text in die Datei schreiben 
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Die Verträge konnten nicht gespeichert werden: {ex.Message}", // Fehlertext von Windows
-                "Fehler beim Speichern",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-
-        }
-        private void VertraegeLaden() // Liest die gespeicherten Verträge beim start aus der Datei
-        {
-            try
-            {
-
-                if (File.Exists(Dateiname)) // true, wenn die Datei schon existiert
-                {
-                    string json = File.ReadAllText(Dateiname); // ganzer Dateiinhalt als Text
-                    List<Vertrag> geladeneVertraege = JsonSerializer.Deserialize<List<Vertrag>>(json) ?? new List<Vertrag>(); // Text zu Liste von Verträgen, bei null leere Liste
-
-                    foreach (Vertrag vertrag in geladeneVertraege)
-                    {
-                        _viewModel.Vertraege.Add(vertrag);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Verträge konnten nicht geladen werden: {ex.Message}",
-                "Fehler beim Laden",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
         private void KategorienFuellen() // Schreibt alle Kategorien in die Auswahlliste und wählt sonstiges vor
         {
             foreach (Kategorie kategorie in Enum.GetValues<Kategorie>()) // alle Werte aus Kategorie.cs der Reihe nach
@@ -228,7 +186,7 @@ namespace Vertragsbuch.App
             }
             else
             {
-                VertraegeSpeichern(); // Notiz steht durch das Binding schon im Vertrag
+                _viewModel.VertraegeSpeichern(); // Notiz steht durch das Binding schon im Vertrag
             }
 
         }
@@ -286,7 +244,7 @@ namespace Vertragsbuch.App
                 _viewModel.Vertraege[index] = neuerVertrag;
                 _viewModel.AusgewaehlterVertrag = neuerVertrag;
                 _viewModel.UebersichtAktualisieren();
-                VertraegeSpeichern();
+                _viewModel.VertraegeSpeichern();
                 FelderLeeren();
                 BearbeitungsmodusSetzen(false);
 
