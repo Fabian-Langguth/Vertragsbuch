@@ -25,5 +25,7 @@ namespace Vertragsbuch.App.ViewModels
         {
             _aktion();
         }
+
+        
     }
 }

@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Windows;
 using Vertragsbuch.App.Models;
 using System.IO;
+using System.Windows.Input;
 
 
 
@@ -16,6 +17,11 @@ namespace Vertragsbuch.App.ViewModels
     public class MainViewModel : INotifyPropertyChanged //(ViewModel) fürs Hauptfenster: verwaltet später die Verträge und rechnet – ohne Steuerelemente
     {
         private const string Dateiname = "vertraege.json"; // Name der Speicherdatei, genutzt von VertraegeSpeichern und VertraegeLaden
+        public ICommand NotizSpeichernCommand { get; } // hier findet der Button den Command
+        public MainViewModel() 
+        {
+            NotizSpeichernCommand = new RelayCommand(VertraegeSpeichern); // Methode übergeben an den anderen Konstruktor der Klasse RelayCommand
+        }
 
         // meldet Hinzufügen/Entfernen von selbst automatisch an die Anzeige
         public ObservableCollection<Vertrag> Vertraege { get; set; } = new ObservableCollection<Vertrag>(); // kurz schreibweise rechts new(); weil links bekannt

@@ -178,19 +178,7 @@ namespace Vertragsbuch.App
             return null;
         }
 
-        private void NotizSpeichernButton_Click(object sender, RoutedEventArgs e) // speichert die Notiz des ausgewählten Vertrags
-        {
-            if (_viewModel.AusgewaehlterVertrag == null) // kein Vertrag ausgewählt 
-            {
-                MessageBox.Show("Bitte wählen Sie zuerst einen Vertrag aus.");
-            }
-            else
-            {
-                _viewModel.VertraegeSpeichern(); // Notiz steht durch das Binding schon im Vertrag
-            }
-
-        }
-
+ 
         private void BearbeitenButton_Click(object sender, RoutedEventArgs e) // füllt die Eigenschaftsfelder mit den Angaben des ausgewählten Vertrages
         {
             if (_viewModel.AusgewaehlterVertrag == null) // wenn kein Vertrag ausgewählt
