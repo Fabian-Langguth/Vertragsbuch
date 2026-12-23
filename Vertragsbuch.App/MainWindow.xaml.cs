@@ -64,7 +64,7 @@ namespace Vertragsbuch.App
 
         private void EntfernenButton_Click(object sender, RoutedEventArgs e)
         {
-            Vertrag? ausgewaehlterVertrag = VertragsListBox.SelectedItem as Vertrag; // Gibt den ausgewählten Vertrag zurück oder null
+            Vertrag? ausgewaehlterVertrag = _viewModel.AusgewaehlterVertrag; // Gibt den ausgewählten Vertrag zurück oder null
             if (ausgewaehlterVertrag != null)
             {
                 MessageBoxResult antwort =
