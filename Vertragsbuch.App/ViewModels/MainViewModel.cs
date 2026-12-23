@@ -20,7 +20,7 @@ namespace Vertragsbuch.App.ViewModels
         public ICommand NotizSpeichernCommand { get; } // hier findet der Button den Command
         public MainViewModel() 
         {
-            NotizSpeichernCommand = new RelayCommand(VertraegeSpeichern); // Methode übergeben an den anderen Konstruktor der Klasse RelayCommand
+            NotizSpeichernCommand = new RelayCommand(VertraegeSpeichern, IstVertragAusgewaehlt); // Methode übergeben an den anderen Konstruktor der Klasse RelayCommand
         }
 
         // meldet Hinzufügen/Entfernen von selbst automatisch an die Anzeige
@@ -126,6 +126,12 @@ namespace Vertragsbuch.App.ViewModels
                 "Fehler beim Laden",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+        private bool IstVertragAusgewaehlt()
+        {
+            if(AusgewaehlterVertrag == null) { return false; }
+            else { return true; }
+          
         }
     }
 }
