@@ -14,7 +14,7 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - Liste zeigt alle Angaben, Kosten als Euro-Betrag (z. B. 29,99 €) und das berechnete Datum „Kündigen bis“
 - Anzeige der Anzahl der Verträge (mit Einzahl und Mehrzahl) und der Gesamtkosten pro Monat
 - Prüfung auf doppelte Einträge (unabhängig von Groß- und Kleinschreibung)
-- Seitenleiste mit mehrzeiliger Notiz zum ausgewählten Vertrag (eigener Speichern-Button)
+- Seitenleiste mit mehrzeiliger Notiz zum ausgewählten Vertrag (eigener Speichern-Button, nur aktiv, wenn ein Vertrag ausgewählt ist)
 - Hinweise bei falscher Eingabe mit Angabe des betroffenen Feldes: leerer Name, keine Zahl, negative Werte, Punkt statt Komma, fehlendes Datum
 - Automatisches Speichern als JSON-Datei beim Hinzufügen, Bearbeiten und Entfernen von Verträgen
 - Verständliche Fehlermeldung, falls das Speichern fehlschlägt
@@ -50,6 +50,7 @@ Projekt in Entwicklung. Dieses Projekt ist ein Lernprojekt zur Festigung und Ver
 - [x] Ausgewählter Vertrag im ViewModel (SelectedItem-Binding), Anzeige in einer Seitenleiste
 - [x] Notiz pro Vertrag in der Seitenleiste
 - [x] Verträge bearbeiten (mit Sicherheitsabfrage)
+- [x] Speichern und Laden im ViewModel, erster Command für „Notiz speichern“ (ICommand, RelayCommand)
 - [ ] Eingabevalidierung direkt am Eingabefeld
 - [ ] Unit-Tests mit xUnit
 - [ ] Einheitliches Design und Screenshots
